@@ -5,7 +5,15 @@
 import calendar
 import streamlit as st
 import plotly.express as px
-from utils import load_data, kpis
+# Streamlit Cloud can run a page with app_pages/ as its import root.
+# Add the repository root and use an explicit package import.
+import sys
+from pathlib import Path
+
+REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+from week11.utils import load_data, kpis
    
 df = load_data()
 latest = df['order_year'].max()
